@@ -1,0 +1,47 @@
+{
+  "name": "Maple Grove School",
+  "admin": "Riley Morgan",
+  "teachers": ["Maya Chen", "Daniel Ortiz", "Amara Lewis"],
+  "classes": [
+    {
+      "title": "Math 6A",
+      "teachers": ["Maya Chen"],
+      "students": ["Sam Rivera","Ava Patel","Eli Brooks","Lila Kim","Jonah Reed","Anya Cole","Omar Davis","Zoe Park"]
+    },
+    {
+      "title": "Math 6B",
+      "teachers": ["Maya Chen","Amara Lewis"],
+      "students": ["Alex Cruz","Mia Foster","Jay Singh","Nina Shah","Milo Diaz","Lena Green"]
+    },
+    {
+      "title": "Math 6C",
+      "teachers": ["Daniel Ortiz"],
+      "students": ["Alexis Moore","Idris Brown","Sara Ali","Amir King","Theo Adams"]
+    }
+  ],
+  "assignments": [
+    {
+      "classTitle": "Math 6A", "title": "Fraction review", "dueInDays": -1,
+      "itemIds": ["2255013a-ce64-56c1-9afd-af4554524d71","23b18bdf-64cf-5717-baa8-fbd55bad3924"],
+      "responses": {
+        "Sam Rivera": [["a"],["c"]], "Ava Patel": [["a"],["b"]], "Eli Brooks": [["a"],["b"]],
+        "Lila Kim": [["a"],["c"]], "Jonah Reed": [["b"],["b"]], "Anya Cole": [["a"],["b"]],
+        "Omar Davis": [["a"],["b"]], "Zoe Park": [["a"],["b"]]
+      }
+    },
+    {
+      "classTitle": "Math 6A", "title": "Unit rates", "dueInDays": 3,
+      "itemIds": ["2cdf4610-a64e-5716-b36a-fdee25f1cab9","dc3b7434-feb5-53c9-a720-b57ac3df298b","6e562a34-0e74-50e3-9f31-9f9c19919020","4c562028-b99f-5d6f-b094-5988e5339481"],
+      "responses": {
+        "Ava Patel": [["a"],["b","a"],"2.50",{"x":"a","y":"b","z":"a"}],
+        "Eli Brooks": [["b"],["b","a"],"2.50",{"x":"b","y":"b","z":"a"}],
+        "Lila Kim": [["a"],["b"]], "Omar Davis": [["a"],["b","a"],"5/2",{"x":"a","y":"b","z":"a"}]
+      }
+    },
+    {
+      "classTitle": "Math 6B", "title": "Comparing quantities", "dueInDays": 5,
+      "itemIds": ["630a00fc-977f-5b44-912e-c8ba9db4b4ff","86b0943f-275a-54f7-bb5b-fa1009c4ed49"],
+      "responses": {"Alex Cruz":[["b"]],"Mia Foster":[["b"],["a"]]}
+    }
+  ]
+}

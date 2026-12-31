@@ -1,0 +1,44 @@
+{
+  "name": "open-quiz-school",
+  "private": true,
+  "type": "module",
+  "license": "0BSD",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "dev": "tsx src/local.ts",
+    "build": "node build.mjs",
+    "start": "tsx src/local.ts",
+    "setup": "tsx src/install.ts",
+    "agent": "tsx src/agent.ts",
+    "test": "node --import tsx --test tests/*.test.ts src/math/*.test.ts src/integrations/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@netlify/database": "^2.0.6",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
+    "decimal.js": "^10.6.0",
+    "fast-xml-parser": "^5.12.2",
+    "fflate": "^0.8.4",
+    "jose": "^6.3.1",
+    "mathlive": "0.111.4",
+    "nodemailer": "^11.4.1",
+    "pg": "^8.23.1",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/pngjs": "^6.0.5",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.17"
+  }
+}

@@ -1,0 +1,39 @@
+name: open-quiz-school
+x-server: &server
+  build: .
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=64m
+  environment:
+    DATABASE_URL: postgresql://openquiz:${OPENQUIZ_DB_PASSWORD:?Generate a random hex password first}@postgres/openquiz
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: openquiz
+      POSTGRES_PASSWORD: ${OPENQUIZ_DB_PASSWORD:?Generate a random hex password first}
+      POSTGRES_DB: openquiz
+    volumes:
+      - school-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "openquiz", "-d", "openquiz"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+  migrate:
+    <<: *server
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "-m", "openquizme", "migrate"]
+  web:
+    <<: *server
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8766:8766"
+volumes:
+  school-data:

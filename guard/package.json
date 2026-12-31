@@ -1,0 +1,23 @@
+{
+  "name": "open-quiz-focus",
+  "version": "0.1.0",
+  "private": true,
+  "license": "0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs",
+    "start": "npm run build && node lab/run.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:browser": "npm run build && node test/browser.mjs",
+    "test:school": "npm run build && node test/school.mjs",
+    "test:lifetime": "npm run build && node test/lifetime.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.36",
+    "playwright-core": "1.65.2",
+    "typescript": "5.9.3"
+  }
+}

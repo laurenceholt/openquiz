@@ -1,0 +1,642 @@
+{
+  "model": "CEDS IDS v14.0.0.0",
+  "scope": "Selected logical fields. Implement as PostgreSQL tables or views. Reference codes resolve to local IDs. Validate all required fields before external IDS loading.",
+  "tables": {
+    "Person": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/Person.sql",
+      "fields": {
+        "PersonId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        }
+      }
+    },
+    "PersonIdentifier": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/PersonIdentifier.sql",
+      "fields": {
+        "PersonId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "001070, 001071, 000410, 000411, 001080, 001444, 001572"
+        }
+      }
+    },
+    "Organization": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/Organization.sql",
+      "fields": {
+        "OrganizationId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        }
+      }
+    },
+    "Role": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/Role.sql",
+      "fields": {
+        "RoleId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "Name": {
+          "sourceDeclaration": "NVARCHAR (50) NULL",
+          "globalId": null
+        }
+      }
+    },
+    "OrganizationPersonRole": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/OrganizationPersonRole.sql",
+      "fields": {
+        "OrganizationPersonRoleId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "PersonId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "OrganizationId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "RoleId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "EntryDate": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "000007, 000097, 000326, 000346, 000526, 000590, 000645, 000793, 000974, 000998, 001243, 001300"
+        },
+        "ExitDate": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "000008, 000107, 000327, 000527, 000591, 000646, 000794, 000795, 000999, 001305"
+        }
+      }
+    },
+    "CourseSection": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/CourseSection.sql",
+      "fields": {
+        "CourseSectionId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "OrganizationId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "CourseId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        }
+      }
+    },
+    "CompetencyFramework": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/CompetencyFramework.sql",
+      "fields": {
+        "CompetencyFrameworkId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "Title": {
+          "sourceDeclaration": "NVARCHAR (120) NULL",
+          "globalId": "000694"
+        },
+        "URI": {
+          "sourceDeclaration": "NVARCHAR (512) NULL",
+          "globalId": "000693"
+        },
+        "Version": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "000695"
+        },
+        "Publisher": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "000884"
+        },
+        "License": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000882"
+        },
+        "ValidStartDate": {
+          "sourceDeclaration": "DATE NOT NULL",
+          "globalId": "000700"
+        },
+        "ValidEndDate": {
+          "sourceDeclaration": "DATE NOT NULL",
+          "globalId": "000701"
+        }
+      }
+    },
+    "CompetencyDefinition": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/CompetencyDefinition.sql",
+      "fields": {
+        "CompetencyDefinitionId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "CompetencyFrameworkId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "000689"
+        },
+        "Statement": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "000690"
+        },
+        "Type": {
+          "sourceDeclaration": "NVARCHAR (60) NULL",
+          "globalId": "000691"
+        },
+        "Version": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "001250"
+        },
+        "License": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000883"
+        },
+        "Code": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "000692"
+        }
+      }
+    },
+    "CompetencyDefAssociation": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/CompetencyDefAssociation.sql",
+      "fields": {
+        "CompetencyDefAssociationId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "CompetencyDefinitionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssociatedEntityId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": "000715"
+        },
+        "RefEntityTypeId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "RefCompetencyDefAssociationTypeId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000869"
+        }
+      }
+    },
+    "Assessment": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/Assessment.sql",
+      "fields": {
+        "AssessmentId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentFamilyTitle": {
+          "sourceDeclaration": "NVARCHAR (60) NOT NULL",
+          "globalId": "000932, 000967"
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (100) NULL",
+          "globalId": "001067"
+        },
+        "Title": {
+          "sourceDeclaration": "NVARCHAR (60) NULL",
+          "globalId": "000028"
+        },
+        "RefAcademicSubjectId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": "000021"
+        }
+      }
+    },
+    "AssessmentItem": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentItem.sql",
+      "fields": {
+        "AssessmentItemId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "000630"
+        },
+        "AssessmentItemBankIdentifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "001181"
+        },
+        "RefAssessmentItemTypeId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000390"
+        },
+        "BodyText": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "001267"
+        },
+        "Stimulus": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "001268"
+        },
+        "Stem": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "000400"
+        },
+        "MaximumScore": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000707"
+        },
+        "MinimumScore": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000708"
+        }
+      }
+    },
+    "AssessmentItemPossibleResponse": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentItemPossibleResponse.sql",
+      "fields": {
+        "AssessmentItemPossibleResponseId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentItemId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "SequenceNumber": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000905"
+        },
+        "Value": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000908"
+        },
+        "PossibleResponseOption": {
+          "sourceDeclaration": "NVARCHAR (MAX) NULL",
+          "globalId": "001269"
+        },
+        "CorrectIndicator": {
+          "sourceDeclaration": "BIT NULL",
+          "globalId": "001217"
+        },
+        "FeedbackMessage": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "000904"
+        }
+      }
+    },
+    "AssessmentForm": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentForm.sql",
+      "fields": {
+        "AssessmentFormId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "Name": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "000024"
+        },
+        "Version": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "001183"
+        }
+      }
+    },
+    "AssessmentFormSection": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentFormSection.sql",
+      "fields": {
+        "AssessmentFormSectionId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "001191"
+        },
+        "Version": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "001189"
+        }
+      }
+    },
+    "AssessmentForm_AssessmentFormSection": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentForm_AssessmentFormSection.sql",
+      "fields": {
+        "AssessmentFormId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentFormSectionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "SequenceNumber": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000979"
+        }
+      }
+    },
+    "AssessmentFormSection_AssessmentItem": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentFormSection_AssessmentItem.sql",
+      "fields": {
+        "AssessmentFormSectionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentItemId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "SequenceNumber": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": "000979"
+        }
+      }
+    },
+    "AssessmentAdministration": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentAdministration.sql",
+      "fields": {
+        "AssessmentAdministrationId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "StartDate": {
+          "sourceDeclaration": "DATE NULL",
+          "globalId": "000962"
+        },
+        "FinishDate": {
+          "sourceDeclaration": "DATE NULL",
+          "globalId": "000964"
+        }
+      }
+    },
+    "AssessmentRegistration": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentRegistration.sql",
+      "fields": {
+        "AssessmentRegistrationId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "PersonId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentFormId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "CourseSectionId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "AssessmentAdministrationId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "AssignedByPersonId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000889"
+        },
+        "TestAttemptIdentifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "001162"
+        }
+      }
+    },
+    "AssessmentSession": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentSession.sql",
+      "fields": {
+        "AssessmentSessionId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentAdministrationId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "ActualStartDateTime": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "001021"
+        },
+        "ActualEndDateTime": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "001022"
+        }
+      }
+    },
+    "AssessmentParticipantSession": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentParticipantSession.sql",
+      "fields": {
+        "AssessmentParticipantSessionId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentSessionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentFormSectionId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "AssessmentRegistrationId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "ActualStartDateTime": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "001021"
+        },
+        "ActualEndDateTime": {
+          "sourceDeclaration": "DATETIME NULL",
+          "globalId": "001022"
+        }
+      }
+    },
+    "AssessmentItemResponse": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentItemResponse.sql",
+      "fields": {
+        "AssessmentItemResponseId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentItemId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentParticipantSessionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "Value": {
+          "sourceDeclaration": "NVARCHAR (300) NULL",
+          "globalId": "001063"
+        },
+        "ScoreValue": {
+          "sourceDeclaration": "NVARCHAR (60) NULL",
+          "globalId": "000724"
+        },
+        "RefAssessItemResponseStatusId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000405"
+        },
+        "HintCount": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000955"
+        },
+        "Duration": {
+          "sourceDeclaration": "TIME (7) NULL",
+          "globalId": "000402"
+        },
+        "StartDate": {
+          "sourceDeclaration": "DATE NULL",
+          "globalId": "000959"
+        },
+        "StartTime": {
+          "sourceDeclaration": "TIME (7) NULL",
+          "globalId": "000958"
+        },
+        "FirstAttemptDuration": {
+          "sourceDeclaration": "TIME (7) NULL",
+          "globalId": "000957"
+        }
+      }
+    },
+    "AssessmentSubtest": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentSubtest.sql",
+      "fields": {
+        "AssessmentSubtestId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentFormId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": null
+        },
+        "Identifier": {
+          "sourceDeclaration": "NVARCHAR (40) NULL",
+          "globalId": "000367"
+        },
+        "Title": {
+          "sourceDeclaration": "NVARCHAR (60) NULL",
+          "globalId": "000275"
+        },
+        "Version": {
+          "sourceDeclaration": "NVARCHAR (30) NULL",
+          "globalId": "000388"
+        }
+      }
+    },
+    "AssessmentSubtest_AssessmentItem": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentSubtest_AssessmentItem.sql",
+      "fields": {
+        "AssessmentSubtestId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentItemId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "ItemWeightCorrect": {
+          "sourceDeclaration": "DECIMAL (3, 2) NULL",
+          "globalId": "001010"
+        },
+        "ItemWeightIncorrect": {
+          "sourceDeclaration": "DECIMAL (3, 2) NULL",
+          "globalId": "001012"
+        }
+      }
+    },
+    "AssessmentSubtest_CompetencyDefinition": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentSubtest_CompetencyDefinition.sql",
+      "fields": {
+        "AssessmentSubtestId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "CompetencyDefinitionId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        }
+      }
+    },
+    "AssessmentResult": {
+      "source": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/CEDS-IDS-Project/dbo/Tables/DataTables/AssessmentResult.sql",
+      "fields": {
+        "AssessmentResultId": {
+          "sourceDeclaration": "INT IDENTITY (1, 1) NOT NULL",
+          "globalId": null
+        },
+        "AssessmentRegistrationId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "AssessmentSubtestId": {
+          "sourceDeclaration": "INT NOT NULL",
+          "globalId": null
+        },
+        "ScoreValue": {
+          "sourceDeclaration": "NVARCHAR (35) NULL",
+          "globalId": "000245"
+        },
+        "NumberOfResponses": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "001009"
+        },
+        "RefScoreMetricTypeId": {
+          "sourceDeclaration": "INT NULL",
+          "globalId": "000369"
+        }
+      }
+    }
+  },
+  "referenceSource": "https://github.com/CEDStandards/CEDS-IDS/blob/v14.0.0.0/src/reference-data/Populate-CEDS-Ref-Tables.sql",
+  "referenceCodes": {
+    "RefEntityType": [
+      "AssessmentItem"
+    ],
+    "RefCompetencyDefAssociationType": [
+      "IsAssessedBy"
+    ],
+    "RefAcademicSubject": [
+      "01166"
+    ],
+    "RefAssessmentItemType": [
+      "MultipleChoice",
+      "MultipleResponse",
+      "ShortAnswer",
+      "Matching"
+    ],
+    "RefAssessmentItemResponseStatus": [
+      "Correct",
+      "Incorrect",
+      "Incomplete",
+      "InProgress"
+    ]
+  },
+  "practiceExtensions": {
+    "item_revision": "One assessment item per immutable revision. A family ID groups variants. Rights and publication are tracked separately.",
+    "render_spec": "Prompt and typed public controls for one response per item.",
+    "rubric": "Private scoring key stored on the item revision. Never included in student delivery.",
+    "attempt_detail": "Participant session, learner, assignment, revision, idempotent submission ID, attempt number, original JSON answer, binary score and timestamp.",
+    "item_standard": "Many-to-many mapping includes original labels, Learning Commons release and standard UUID, review status, and at most one primary alignment. Assignments pin the primary alignment.",
+    "standard_evidence": "Count first responses by learner, assignment and family before applying date filters. Report retries and distinct families. Only the primary standard contributes to a total.",
+    "graph_edges": "Keep hasStandardAlignment and buildsTowards separate by release. Only an incoming buildsTowards link identifies a possible prerequisite.",
+    "agent_grant": "Teacher-approved credential with school, owner, agent name, secret digest, expiry and revocation. All classroom operations follow the owner’s live class membership. Only a personal teacher credential may connect or revoke an agent.",
+    "audit_event": "Request ID, time, school, credential, action, status and applicable class and resource. Omit response bodies and secrets."
+  }
+}

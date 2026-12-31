@@ -1,0 +1,34 @@
+[project]
+name = "openquizme"
+version = "0.2.0"
+requires-python = ">=3.11,<3.14"
+description = "Class-scoped, standards-based practice API for schools and agents"
+license = "0BSD"
+dependencies = [
+  "fastapi>=0.121,<1",
+  "pydantic>=2.12,<3",
+  "asyncpg>=0.30,<1",
+  "uvicorn>=0.36,<1",
+  "authlib>=1.6.6,<2",
+  "httpx>=0.27,<1",
+  "pillow>=12.2,<14",
+]
+
+[project.optional-dependencies]
+agent = [
+    "mcp>=1.22,<2",
+]
+[dependency-groups]
+dev = [
+  "httpx2>=2,<3",
+  "pytest>=8,<10",
+  "jsonschema>=4.24,<5",
+  "ruff>=0.14,<1",
+]
+[tool.uv]
+package = false
+[tool.ruff]
+line-length = 100
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

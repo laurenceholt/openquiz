@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "isolatedModules": true,
+    "types": ["chrome"],
+    "rootDir": "src",
+    "outDir": "dist/extension",
+    "noEmitOnError": true
+  },
+  "include": ["src/*.ts"]
+}

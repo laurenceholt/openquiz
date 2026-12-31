@@ -1,0 +1,136 @@
+{
+  "release": "v1.18.0",
+  "source": "https://cdn.learningcommons.org/knowledge-graph/v1.18.0/exports/",
+  "changes": "Selected active components and supports relationships. Descriptions unchanged.",
+  "components": [
+    {
+      "id": "195e87be-5fc5-5604-b33d-78380f61bffb",
+      "description": "Use equations with a symbol for the unknown number to represent word problems involving multiplicative comparison",
+      "supports": [
+        "dee15279-a6ee-5f57-8daa-bef58bdc2a51"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "26645597-c6a9-5497-b3a2-63f304ab1de1",
+      "description": "Solve word problems involving division of whole numbers leading to answers in the form of fractions or mixed numbers, with denominators of 2, 3, 4, 5, 6, 8, 10, and 12",
+      "supports": [
+        "4718652f-0ac6-56f9-98a6-6a1e68718240"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "35bc1efc-c989-50af-b620-a7bd77f2f808",
+      "description": "Interpret a fraction as division of the numerator by the denominator (a/b = a ÷ b)",
+      "supports": [
+        "4718652f-0ac6-56f9-98a6-6a1e68718240"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "46b4aaee-e89d-53f0-abd9-12b676510c8e",
+      "description": "Solve word problems involving division of whole numbers leading to answers in the form of fractions or mixed numbers",
+      "supports": [
+        "4718652f-0ac6-56f9-98a6-6a1e68718240"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "523d04e7-47d8-55c7-bc44-792f3e01bfda",
+      "description": "Use rate language in the context of a ratio relationship",
+      "supports": [
+        "0ba241e7-36d0-59db-be96-4f58c06685fc",
+        "e517ebad-b8d2-5567-a116-93d160d583fd"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "677ac9ea-e253-574e-9754-46a693260709",
+      "description": "Identify the two whole numbers a fraction falls between",
+      "supports": [
+        "4718652f-0ac6-56f9-98a6-6a1e68718240"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "6e6acf93-1f84-564c-8f6f-22c206e5f633",
+      "description": "Write a ratio to represent the relationship between two quantities",
+      "supports": [
+        "dd4df76e-e13f-567e-9d63-bb3106686876"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "70393172-f85d-520e-86d2-27ef4b1966d0",
+      "description": "Use ratio language to describe a ratio relationship between two quantities",
+      "supports": [
+        "dd4df76e-e13f-567e-9d63-bb3106686876"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "81f35b63-e3d7-5fef-92ef-ac579b749b04",
+      "description": "Divide to solve word problems involving multiplicative comparison",
+      "supports": [
+        "dee15279-a6ee-5f57-8daa-bef58bdc2a51"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "b8565b5b-cd3f-5b68-9838-46d59f0c43ab",
+      "description": "Multiply to solve word problems involving multiplicative comparison",
+      "supports": [
+        "dee15279-a6ee-5f57-8daa-bef58bdc2a51"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "b9b94f31-b58b-5e26-9efe-680b167046ba",
+      "description": "Identify real-world ratios and use them to determine unit rates",
+      "supports": [
+        "0ba241e7-36d0-59db-be96-4f58c06685fc",
+        "e517ebad-b8d2-5567-a116-93d160d583fd"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "bfa79064-fe1e-5430-81de-c4155d27d0b4",
+      "description": "Divide unit fractions by whole numbers and whole numbers by unit fractions",
+      "supports": [
+        "ce32628a-fad8-58e6-b0c1-2d52be7f8b6c"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "db4c25ad-9892-5abb-bcba-2fc9781d10f8",
+      "description": "Write a ratio a:b as a unit rate a/b",
+      "supports": [
+        "0ba241e7-36d0-59db-be96-4f58c06685fc",
+        "e517ebad-b8d2-5567-a116-93d160d583fd"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "ff25751a-4675-50fe-ab86-bbaaffdda1dd",
+      "description": "Use equivalent ratios to represent the relationship between  two quantities",
+      "supports": [
+        "dd4df76e-e13f-567e-9d63-bb3106686876"
+      ],
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Learning Commons received learning components under CC BY-4.0 from Achievement Network.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "openquizme",
+  "private": true,
+  "license": "0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node demo/build.mjs --hosted",
+    "test": "node --test demo/room.test.mjs hosted/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/database": "2.0.6",
+    "qrcode": "1.5.4"
+  }
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "id": "2cdf4610-a64e-5716-b36a-fdee25f1cab9",
+    "itemType": "MultipleChoice",
+    "stem": "A printer makes 36 cards in 4 minutes at a steady rate. What does 9 cards per minute mean?",
+    "grade": "6",
+    "standard": "e517ebad-b8d2-5567-a116-93d160d583fd",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "It makes 9 cards in each minute.",
+        "b": "It takes 9 minutes to make 1 card.",
+        "c": "It makes 9 cards in 4 minutes."
+      }
+    },
+    "rubric": [
+      "a"
+    ],
+    "tests": [
+      [
+        [
+          "a"
+        ],
+        "Correct"
+      ],
+      [
+        [
+          "c"
+        ],
+        "Incorrect"
+      ],
+      [
+        [],
+        "Incomplete"
+      ],
+      [
+        [
+          "a",
+          "a"
+        ],
+        "invalid"
+      ],
+      [
+        [
+          "x"
+        ],
+        "invalid"
+      ]
+    ]
+  },
+  {
+    "id": "dc3b7434-feb5-53c9-a720-b57ac3df298b",
+    "itemType": "MultipleResponse",
+    "stem": "Select all ratios of miles to hours that give 6 miles per hour.",
+    "grade": "6",
+    "standard": "e517ebad-b8d2-5567-a116-93d160d583fd",
+    "config": {
+      "min": 1,
+      "max": 4,
+      "options": {
+        "a": "12 to 2",
+        "b": "18 to 3",
+        "c": "6 to 2",
+        "d": "2 to 12"
+      }
+    },
+    "rubric": [
+      "a",
+      "b"
+    ],
+    "tests": [
+      [
+        [
+          "b",
+          "a"
+        ],
+        "Correct"
+      ],
+      [
+        [
+          "a"
+        ],
+        "Incorrect"
+      ],
+      [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        "Incorrect"
+      ],
+      [
+        [
+          "a",
+          "a"
+        ],
+        "invalid"
+      ],
+      [
+        [],
+        "Incomplete"
+      ]
+    ]
+  },
+  {
+    "id": "6e562a34-0e74-50e3-9f31-9f9c19919020",
+    "itemType": "ShortAnswer",
+    "stem": "Three identical notebooks cost $7.50 in total. What is the cost of one notebook in dollars?",
+    "grade": "6",
+    "standard": "e517ebad-b8d2-5567-a116-93d160d583fd",
+    "config": {
+      "input": "number",
+      "forms": [
+        "integer",
+        "decimal",
+        "fraction",
+        "mixed"
+      ],
+      "unit": "USD per notebook"
+    },
+    "rubric": "2.5",
+    "tests": [
+      [
+        "2.50",
+        "Correct"
+      ],
+      [
+        "5/2",
+        "Correct"
+      ],
+      [
+        "2 1/2",
+        "Correct"
+      ],
+      [
+        "2.49",
+        "Incorrect"
+      ],
+      [
+        "2/0",
+        "invalid"
+      ],
+      [
+        "",
+        "Incomplete"
+      ],
+      [
+        "2.50000000000000001",
+        "Incorrect"
+      ],
+      [
+        "2.5x",
+        "invalid"
+      ]
+    ]
+  },
+  {
+    "id": "4c562028-b99f-5d6f-b094-5988e5339481",
+    "itemType": "Matching",
+    "stem": "Match each paint mixture to its cups of blue per cup of white. An answer can be reused.",
+    "grade": "6",
+    "standard": "e517ebad-b8d2-5567-a116-93d160d583fd",
+    "config": {
+      "targets": {
+        "x": "6 blue to 3 white",
+        "y": "12 blue to 4 white",
+        "z": "10 blue to 5 white"
+      },
+      "capacityPerTarget": 1,
+      "reuse": true,
+      "options": {
+        "a": "2",
+        "b": "3",
+        "c": "4"
+      }
+    },
+    "rubric": {
+      "x": "a",
+      "y": "b",
+      "z": "a"
+    },
+    "tests": [
+      [
+        {
+          "z": "a",
+          "x": "a",
+          "y": "b"
+        },
+        "Correct"
+      ],
+      [
+        {
+          "x": "a",
+          "y": "a",
+          "z": "b"
+        },
+        "Incorrect"
+      ],
+      [
+        {
+          "x": "a"
+        },
+        "Incomplete"
+      ],
+      [
+        {
+          "bad": "c"
+        },
+        "invalid"
+      ],
+      [
+        {
+          "x": "d"
+        },
+        "invalid"
+      ]
+    ]
+  },
+  {
+    "id": "630a00fc-977f-5b44-912e-c8ba9db4b4ff",
+    "itemType": "MultipleChoice",
+    "stem": "A basket holds 3 apples and 5 pears. What is the ratio of apples to pears?",
+    "grade": "6",
+    "standard": "dd4df76e-e13f-567e-9d63-bb3106686876",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "5 to 3",
+        "b": "3 to 5",
+        "c": "3 to 8"
+      }
+    },
+    "rubric": [
+      "b"
+    ],
+    "tests": [
+      [
+        [
+          "b"
+        ],
+        "Correct"
+      ]
+    ]
+  },
+  {
+    "id": "86b0943f-275a-54f7-bb5b-fa1009c4ed49",
+    "itemType": "MultipleChoice",
+    "stem": "A jar has only blue and red beads. The ratio of blue to red is 4 to 7. Which statement must be true?",
+    "grade": "6",
+    "standard": "dd4df76e-e13f-567e-9d63-bb3106686876",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "For every 4 blue beads there are 7 red beads.",
+        "b": "For every 4 red beads there are 7 blue beads.",
+        "c": "There are 4 blue beads for every 7 beads in all."
+      }
+    },
+    "rubric": [
+      "a"
+    ],
+    "tests": [
+      [
+        [
+          "a"
+        ],
+        "Correct"
+      ]
+    ]
+  },
+  {
+    "id": "12f96349-d59e-59bb-9383-e0efe9a25422",
+    "itemType": "MultipleChoice",
+    "stem": "Jo has 8 shells. Max has 3 times as many shells as Jo. How many shells does Max have?",
+    "grade": "4",
+    "standard": "dee15279-a6ee-5f57-8daa-bef58bdc2a51",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "11",
+        "b": "5",
+        "c": "24"
+      }
+    },
+    "rubric": [
+      "c"
+    ],
+    "tests": [
+      [
+        [
+          "c"
+        ],
+        "Correct"
+      ]
+    ]
+  },
+  {
+    "id": "2255013a-ce64-56c1-9afd-af4554524d71",
+    "itemType": "MultipleChoice",
+    "stem": "Five friends share 3 equal-sized sandwiches equally. How much of a sandwich does each friend get?",
+    "grade": "5",
+    "standard": "4718652f-0ac6-56f9-98a6-6a1e68718240",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "3/5",
+        "b": "5/3",
+        "c": "1/5"
+      }
+    },
+    "rubric": [
+      "a"
+    ],
+    "tests": [
+      [
+        [
+          "a"
+        ],
+        "Correct"
+      ]
+    ]
+  },
+  {
+    "id": "23b18bdf-64cf-5717-baa8-fbd55bad3924",
+    "itemType": "MultipleChoice",
+    "stem": "How many quarter-cup scoops of flour are needed to measure 3 cups of flour?",
+    "grade": "5",
+    "standard": "ce32628a-fad8-58e6-b0c1-2d52be7f8b6c",
+    "config": {
+      "min": 1,
+      "max": 1,
+      "options": {
+        "a": "7",
+        "b": "12",
+        "c": "4"
+      }
+    },
+    "rubric": [
+      "b"
+    ],
+    "tests": [
+      [
+        [
+          "b"
+        ],
+        "Correct"
+      ]
+    ]
+  }
+]

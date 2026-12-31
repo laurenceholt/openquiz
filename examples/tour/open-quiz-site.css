@@ -1,0 +1,146 @@
+/* Open Quiz website colors and parts. The rules behind them are in BRAND.md.
+   Every class starts with "oq-", so this file can sit beside the site's own styles. */
+
+/* Typeface: Onest. The site has to serve the font itself (see "Type" in BRAND.md), then: */
+@font-face {
+  font-family: "Onest";
+  src: url("/tour/onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Brand */
+  --oq-violet: #7440F5;            /* links, selected items, progress, focus ring */
+  --oq-orange: #FA6200;            /* decoration only. Too light for small text on white */
+  --oq-wine: #4A0D2F;              /* headings, main buttons, dark panels */
+  --oq-paper: #FBF7F4;             /* page background */
+  --oq-violet-on-dark: #AE90FF;    /* use these two on wine */
+  --oq-orange-on-dark: #FF7F2A;
+
+  /* Steps of the brand colors */
+  --oq-violet-deep: #5A2BD0;       /* link hover, violet text on a violet tint */
+  --oq-violet-tint: #EEE7FD;       /* letter tiles, tags, icon tiles */
+  --oq-violet-wash: #F6F2FE;       /* selected and hovered rows */
+  --oq-wine-deep: #34081F;         /* main button hover */
+  --oq-on-wine-muted: #D9C6D0;     /* second line of text on wine */
+
+  /* Text, backgrounds and lines */
+  --oq-text: #3B2A33;
+  --oq-muted: #6E5862;             /* smaller, quieter text. Also text on disabled buttons */
+  --oq-surface: #FFFFFF;           /* cards */
+  --oq-soft: #F4EEF1;              /* table headings, tab bar, quiet tags */
+  --oq-border: #E8E0E4;            /* card edges and dividers, disabled buttons */
+  --oq-border-strong: #8C7782;     /* edges of form fields and second buttons */
+
+  /* Right and wrong */
+  --oq-right: #086555;
+  --oq-right-bg: #E3F4EC;
+  --oq-wrong: #A52F20;             /* also errors and delete buttons on staff pages */
+  --oq-wrong-bg: #FCEBE7;
+  --oq-wrong-deep: #8A2518;        /* delete button hover */
+
+  /* Notices */
+  --oq-warning: #7A4300;
+  --oq-warning-bg: #FFF0D9;
+  --oq-info: #23539B;
+  --oq-info-bg: #E6EFFB;
+
+  /* Initials in circles: background, then text */
+  --oq-person-1-bg: #FFE8D8;  --oq-person-1: #8A3B00;
+  --oq-person-2-bg: #E6EFFB;  --oq-person-2: #23539B;
+  --oq-person-3-bg: #EEE7FD;  --oq-person-3: #5A2BD0;
+  --oq-person-4-bg: #FFF0C2;  --oq-person-4: #6B4E00;
+  --oq-person-5-bg: #F8E4ED;  --oq-person-5: #7A1F4D;
+
+  /* Charts. Use them in this order */
+  --oq-chart-1: #7440F5;
+  --oq-chart-2: #FA6200;
+  --oq-chart-3: #1E88C7;
+  --oq-chart-4: #B0357A;
+  --oq-chart-5: #B98900;
+
+  /* Countdown fingers that aren't lit yet */
+  --oq-finger-off: #E8E0E4;
+  --oq-finger-off-on-dark: #7A3A5B;
+
+  --oq-font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Logo */
+.oq-logo { display: block; width: 198px; height: auto; }
+
+/* Buttons */
+.oq-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 10px 20px; box-sizing: border-box;
+  border: 2px solid transparent; border-radius: 14px;
+  background: var(--oq-wine); color: #fff;
+  font: 700 16px/1.3 var(--oq-font); text-decoration: none; cursor: pointer;
+}
+.oq-button:hover { background: var(--oq-wine-deep); }
+.oq-button.is-second { background: var(--oq-surface); color: var(--oq-wine); border-color: var(--oq-border-strong); }
+.oq-button.is-second:hover { background: var(--oq-violet-wash); }
+.oq-button.is-delete { background: var(--oq-wrong); }
+.oq-button.is-delete:hover { background: var(--oq-wrong-deep); }
+.oq-button.is-big { min-height: 60px; border-radius: 18px; font-size: 20px; }
+.oq-button:disabled { background: var(--oq-border); color: var(--oq-muted); border-color: transparent; opacity: 1; cursor: default; }
+.oq-link { color: var(--oq-violet); }
+.oq-link:hover { color: var(--oq-violet-deep); text-decoration: underline; }
+.oq-button:focus-visible, .oq-link:focus-visible { outline: 3px solid var(--oq-violet); outline-offset: 3px; }
+.oq-on-wine .oq-button { background: #fff; color: var(--oq-wine); }
+.oq-on-wine :focus-visible { outline-color: var(--oq-violet-on-dark); }
+
+/* Answers. <label class="oq-answer"><input ...><span class="oq-letter">A</span><span>…</span></label> */
+.oq-answer {
+  position: relative; display: flex; align-items: center; gap: 16px;
+  min-height: 72px; box-sizing: border-box; padding: 13px 18px 13px 14px; margin-top: 12px;
+  border: 2px solid var(--oq-border); border-radius: 18px; background: var(--oq-surface);
+  color: var(--oq-wine); font: 700 clamp(18px, 2.4vw, 22px)/1.3 var(--oq-font); cursor: pointer;
+}
+.oq-answer > input:is([type="radio"], [type="checkbox"]) { position: absolute; opacity: 0; width: 100%; height: 100%; inset: 0; margin: 0; cursor: inherit; }
+.oq-letter {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px;
+  background: var(--oq-violet-tint); color: var(--oq-wine); font-size: 21px; line-height: 1;
+}
+.oq-answer:hover { border-color: var(--oq-violet); }
+.oq-answer:has(:checked) { border-color: var(--oq-violet); background: var(--oq-violet-wash); }
+.oq-answer:has(:checked) .oq-letter { background: var(--oq-violet); color: #fff; }
+.oq-answer:has(:focus-visible) { outline: 3px solid var(--oq-violet); outline-offset: 3px; }
+.oq-answer.is-right, .oq-answer.is-right:has(:checked) { border-color: var(--oq-right); background: var(--oq-right-bg); }
+.oq-answer.is-wrong, .oq-answer.is-wrong:has(:checked) { border-color: var(--oq-wrong); background: var(--oq-wrong-bg); }
+.oq-answer.is-right .oq-letter { background: var(--oq-right); color: #fff; }
+.oq-answer.is-wrong .oq-letter { background: var(--oq-wrong); color: #fff; }
+.oq-answer:has(:disabled) { cursor: default; }
+.oq-answer:has(:disabled):not(.is-right, .is-wrong, :has(:checked)):hover { border-color: var(--oq-border); }
+.oq-mark { flex: none; width: 28px; height: 28px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.is-right > .oq-mark { color: var(--oq-right); }
+.is-wrong > .oq-mark { color: var(--oq-wrong); }
+
+/* Tags and messages */
+.oq-tag { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 99px; font: 700 13px/1.35 var(--oq-font); background: var(--oq-soft); color: var(--oq-muted); }
+.oq-tag.is-started { background: var(--oq-violet-tint); color: var(--oq-violet-deep); }
+.oq-tag.is-done { background: var(--oq-violet); color: #fff; }
+.oq-tag.is-right { background: var(--oq-right-bg); color: var(--oq-right); }
+.oq-tag.is-wrong { background: var(--oq-wrong-bg); color: var(--oq-wrong); }
+.oq-tag.is-warning { background: var(--oq-warning-bg); color: var(--oq-warning); }
+.oq-message { padding: 12px 18px; border-radius: 14px; font: 500 16px/1.45 var(--oq-font); background: var(--oq-violet-tint); color: var(--oq-wine); }
+.oq-message.is-warning { background: var(--oq-warning-bg); color: var(--oq-warning); }
+.oq-message.is-error { background: var(--oq-wrong-bg); color: var(--oq-wrong); }
+.oq-message.is-info { background: var(--oq-info-bg); color: var(--oq-info); }
+
+/* Progress: how many questions are done, never how many are right */
+.oq-progress { height: 8px; border-radius: 99px; background: var(--oq-border); overflow: hidden; }
+.oq-progress > i { display: block; height: 100%; border-radius: 99px; background: var(--oq-violet); }
+
+/* Countdown and high five. Used by open-quiz-motion.js */
+.oq-countdown { position: relative; width: min(340px, 78vw); aspect-ratio: 1; margin: auto; container-type: inline-size; }
+.oq-countdown img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oq-countdown span {
+  position: absolute; left: 28.5%; top: 50.9%; width: 60%; height: 40%;
+  display: grid; place-items: center; transform: rotate(6deg);
+  color: #fff; font: 700 30cqw/1 var(--oq-font); letter-spacing: -0.03em;
+}
+.oq-countdown span.is-go { font-size: 21.5cqw; }
+.oq-on-wine .oq-countdown span { color: var(--oq-wine); }
+.oq-high-five { display: block; width: min(290px, 70vw); height: auto; margin: auto; }

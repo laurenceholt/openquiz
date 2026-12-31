@@ -1,0 +1,9 @@
+[build]
+command = "node school-ts/build.mjs"
+publish = "school-ts/public"
+[build.environment]
+NODE_VERSION = "24"
+[functions]
+directory = "school-ts/netlify/functions"
+node_bundler = "esbuild"
+external_node_modules = ["@netlify/database","pg","pngjs"]

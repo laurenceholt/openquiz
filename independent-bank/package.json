@@ -1,0 +1,24 @@
+{
+  "name": "open-quiz-independent-bank",
+  "private": true,
+  "license": "0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "import": "tsx import.ts",
+    "test": "tsx --test bank.test.ts",
+    "integration": "tsx exercise.ts"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3"
+  }
+}

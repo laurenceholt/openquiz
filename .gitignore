@@ -1,0 +1,29 @@
+.env*
+!.env.example
+*.local
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+tokens*.json
+*.log
+
+.netlify/
+dist/
+
+node_modules/
+
+# Optional question pack, server side only
+private-bank/
+
+# Private school files
+*.dump
+*grant*.json
+school-ts/public/
+
+*.pem
+*.key
+*.p12
+*.sqlite*
+/brand/

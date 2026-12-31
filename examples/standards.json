@@ -1,0 +1,93 @@
+{
+  "source": "Learning Commons Knowledge Graph",
+  "release": "v1.18.0",
+  "frameworks": {
+    "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea": {
+      "title": "Common Core State Standards for Math",
+      "jurisdiction": "Multi-State",
+      "subject": "Mathematics"
+    },
+    "041f20c4-3272-522f-b982-2136ba1ed596": {
+      "title": "New York State Next Generation Mathematics Learning Standards",
+      "jurisdiction": "New York",
+      "subject": "Mathematics"
+    }
+  },
+  "standards": {
+    "0ba241e7-36d0-59db-be96-4f58c06685fc": {
+      "code": "6.RP.A.2",
+      "statement": "Describe the unit rate associated with a ratio and use rate language.",
+      "framework": "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Common Core Mathematics standards provided by Common Good Learning Tools available at https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "e517ebad-b8d2-5567-a116-93d160d583fd": {
+      "code": "NY-6.RP.2",
+      "statement": "Explain what a unit rate means for a ratio and use it in context.",
+      "framework": "041f20c4-3272-522f-b982-2136ba1ed596",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. New York Mathematics standards provided by New York State Education Department available at http://www.nysed.gov/common/nysed/files/programs/curriculum-instruction/nys-next-generation-mathematics-p-12-standards.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dd4df76e-e13f-567e-9d63-bb3106686876": {
+      "code": "6.RP.A.1",
+      "statement": "Describe relationships between quantities using ratios.",
+      "framework": "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Common Core Mathematics standards provided by Common Good Learning Tools available at https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "ce32628a-fad8-58e6-b0c1-2d52be7f8b6c": {
+      "code": "5.NF.B.7",
+      "statement": "Divide unit fractions by whole numbers and whole numbers by unit fractions.",
+      "framework": "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Common Core Mathematics standards provided by Common Good Learning Tools available at https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "dee15279-a6ee-5f57-8daa-bef58bdc2a51": {
+      "code": "4.OA.A.2",
+      "statement": "Use multiplication and division to solve multiplicative comparison problems.",
+      "framework": "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Common Core Mathematics standards provided by Common Good Learning Tools available at https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "4718652f-0ac6-56f9-98a6-6a1e68718240": {
+      "code": "5.NF.B.3",
+      "statement": "Use a fraction to represent the result of dividing two whole numbers.",
+      "framework": "c0f7b38d-fa1f-53aa-9ea2-ef16bf6e24ea",
+      "attribution": "Knowledge Graph is provided by Learning Commons under the CC BY-4.0 license. Common Core Mathematics standards provided by Common Good Learning Tools available at https://corestandards.org/wp-content/uploads/2023/09/Math_Standards1.pdf.",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "links": [
+    [
+      "e517ebad-b8d2-5567-a116-93d160d583fd",
+      "0ba241e7-36d0-59db-be96-4f58c06685fc",
+      "hasStandardAlignment",
+      1.0
+    ],
+    [
+      "dd4df76e-e13f-567e-9d63-bb3106686876",
+      "0ba241e7-36d0-59db-be96-4f58c06685fc",
+      "buildsTowards",
+      null
+    ],
+    [
+      "ce32628a-fad8-58e6-b0c1-2d52be7f8b6c",
+      "0ba241e7-36d0-59db-be96-4f58c06685fc",
+      "buildsTowards",
+      null
+    ],
+    [
+      "dee15279-a6ee-5f57-8daa-bef58bdc2a51",
+      "0ba241e7-36d0-59db-be96-4f58c06685fc",
+      "buildsTowards",
+      null
+    ],
+    [
+      "4718652f-0ac6-56f9-98a6-6a1e68718240",
+      "0ba241e7-36d0-59db-be96-4f58c06685fc",
+      "buildsTowards",
+      null
+    ]
+  ],
+  "notice": "Statements are Open Quiz summaries. IDs, codes, framework metadata and selected direct relationships are from Learning Commons. See NOTICE.md."
+}
