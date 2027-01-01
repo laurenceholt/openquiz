@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--oq-paper);
+  color: var(--oq-text);
+  font: 16px/1.5 var(--oq-font);
+}
+main {
+  width: min(100%, 42rem);
+  margin: auto;
+  padding: clamp(16px, 4vw, 32px);
+}
+h1,
+h2 {
+  color: var(--oq-wine);
+  line-height: 1.2;
+}
+h1 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: clamp(26px, 5vw, 34px);
+}
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 20px;
+}
+p,
+footer {
+  margin: 0.5rem 0 0;
+  color: var(--oq-muted);
+  overflow-wrap: anywhere;
+}
+section {
+  padding: 1.25rem;
+  margin: 1rem 0;
+  border: 1px solid var(--oq-border);
+  border-radius: 18px;
+  background: var(--oq-surface);
+}
+code {
+  display: block;
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+  border-radius: 8px;
+  background: var(--oq-violet-wash);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.pair {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+label {
+  font-weight: 600;
+}
+input {
+  display: block;
+  font: 400 16px/1.4 var(--oq-font);
+  color: inherit;
+  margin-top: 0.25rem;
+  padding: 10px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--oq-border-strong);
+}
+input:focus-visible {
+  outline: 3px solid var(--oq-violet);
+  outline-offset: 2px;
+}
+#error {
+  background: var(--oq-wrong-bg);
+  color: var(--oq-wrong-deep);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+}
+#ready a,
+footer {
+  margin-top: 1rem;
+}
+footer {
+  font-size: 0.875rem;
+}

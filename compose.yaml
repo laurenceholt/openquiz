@@ -1,39 +1,88 @@
-name: open-quiz-school
-x-server: &server
+name: open-quiz-ts
+x-school: &school
   build: .
   read_only: true
   tmpfs:
     - /tmp:rw,noexec,nosuid,size=64m
-  environment:
-    DATABASE_URL: postgresql://openquiz:${OPENQUIZ_DB_PASSWORD:?Generate a random hex password first}@postgres/openquiz
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
+
 services:
+  # Private, per-installation passwords. Only the database and the one-shot
+  # installer have access to the owner password. No secrets in .env or images.
+  keys:
+    image: node:24-bookworm-slim
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - db-owner:/owner
+      - db-app:/app
+    command:
+      - node
+      - -e
+      - |
+        const fs = require("node:fs");
+        for (const path of ["/owner/key", "/app/key"]) {
+          if (!fs.existsSync(path)) {
+            fs.writeFileSync(path, require("node:crypto").randomBytes(32).toString("hex"),
+              { flag: "wx", mode: 0o400 });
+          }
+          fs.chownSync(path, 1000, 1000);
+        }
+
   postgres:
-    image: postgres:17
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    depends_on:
+      keys:
+        condition: service_completed_successfully
     environment:
-      POSTGRES_USER: openquiz
-      POSTGRES_PASSWORD: ${OPENQUIZ_DB_PASSWORD:?Generate a random hex password first}
       POSTGRES_DB: openquiz
+      POSTGRES_PASSWORD_FILE: /owner/key
     volumes:
       - school-data:/var/lib/postgresql/data
+      - db-owner:/owner:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-U", "openquiz", "-d", "openquiz"]
-      interval: 5s
-      timeout: 5s
-      retries: 18
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "openquiz"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
   migrate:
-    <<: *server
+    <<: *school
+    command: ["node", "--import", "tsx", "docker/migrate.mjs"]
     depends_on:
       postgres:
         condition: service_healthy
-    command: ["python", "-m", "openquizme", "migrate"]
+    volumes:
+      - db-owner:/owner:ro
+      - db-app:/app:ro
+
   web:
-    <<: *server
+    <<: *school
+    restart: unless-stopped
+    init: true
     depends_on:
       migrate:
         condition: service_completed_successfully
+    volumes:
+      - db-app:/app:ro
     ports:
-      - "127.0.0.1:8766:8766"
+      - "127.0.0.1:${OQ_PORT:-8766}:8766"
+    environment:
+      OQ_PUBLIC_ORIGIN: "${OQ_PUBLIC_ORIGIN:-http://127.0.0.1:${OQ_PORT:-8766}}"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8766/').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3
+
 volumes:
   school-data:
+  db-owner:
+  db-app:

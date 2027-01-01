@@ -1,4 +1,5 @@
 // Operator-only. This is never imported by the web server.
+import { createSchool } from "./create_school.ts";
 import { invite } from "./onboarding.ts";
 import { DuplicateMigrationError, migrationFiles } from "./migrations.mjs";
 import { readFile } from "node:fs/promises";
@@ -99,40 +100,7 @@ async function bootstrap(db: DB) {
   const config = process.env.OQ_BOOTSTRAP_FILE;
   if (!config)
     throw Error("Set OQ_BOOTSTRAP_FILE to the path of a private JSON file");
-  const { school, schoolCode, username, name, password } = JSON.parse(
-    await readFile(config, "utf8"),
-  );
-  if (
-    ![schoolCode, username].every(
-      (v) => typeof v === "string" && /^[a-z0-9][a-z0-9_.@-]{0,63}$/.test(v),
-    ) ||
-    ![school, name].every(
-      (v) => typeof v === "string" && v.trim() && v.length <= 120,
-    ) ||
-    typeof password !== "string" ||
-    password.length < 15 ||
-    password.length > 256
-  )
-    throw Error("Check school configuration");
-  const [salt, hash] = await hash_secret(password);
-  const id = await db.fetchval(
-    "INSERT INTO organization(name,login_code) VALUES($1,$2) RETURNING id",
-    school,
-    schoolCode,
-  );
-  const admin = await db.fetchval(
-    "INSERT INTO person(school_id,display_name,role) VALUES($1,$2,'admin') RETURNING id",
-    id,
-    name,
-  );
-  await db.execute(
-    "INSERT INTO local_account(school_id,person_id,username,salt,secret_hash) VALUES($1,$2,$3,$4,$5)",
-    id,
-    admin,
-    username,
-    salt,
-    hash,
-  );
+  await createSchool(db, JSON.parse(await readFile(config, "utf8")));
 }
 // Operator-only recovery for an existing local administrator. Do not
 // provision an account or promote a teacher through this command.

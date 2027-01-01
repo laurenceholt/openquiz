@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Set up your school · Open Quiz</title>
+    <link rel="icon" href="/tour/favicon.svg" />
+    <link rel="stylesheet" href="/tour/open-quiz-site.css" />
+    <link rel="stylesheet" href="/setup.css" />
+    <script src="/setup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <img
+        class="oq-logo"
+        width="198"
+        height="42"
+        src="/tour/open-quiz-logo.svg"
+        alt="Open Quiz"
+      />
+      <h1>Set up your school</h1>
+      <p>This creates your school and its first administrator account.</p>
+      <form method="post" action="/setup">
+        <section>
+          <h2>Confirm server access</h2>
+          <p>
+            Run this in the Open Quiz folder on your server. Paste the code
+            below and keep it private.
+          </p>
+          <code>docker compose exec web cat /tmp/setup-code</code>
+          <label
+            >Setup code<input
+              name="code"
+              type="password"
+              autocomplete="off"
+              required
+          /></label>
+        </section>
+        <section>
+          <h2>School details</h2>
+          <div class="pair">
+            <label
+              >School name<input
+                name="school"
+                autocomplete="organization"
+                required
+                maxlength="120"
+                placeholder="Maple Grove"
+            /></label>
+            <label
+              >School code<input
+                name="schoolCode"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                maxlength="64"
+                pattern="[a-z0-9][a-z0-9_.@\-]*"
+                placeholder="maple"
+                aria-describedby="hint"
+            /></label>
+          </div>
+          <p id="hint">
+            Staff sign in with this code. Use lowercase letters and numbers for
+            the code and username.
+          </p>
+        </section>
+        <section>
+          <h2>First administrator</h2>
+          <div class="pair">
+            <label
+              >Your name<input
+                name="name"
+                autocomplete="name"
+                required
+                maxlength="120"
+            /></label>
+            <label
+              >Username<input
+                name="username"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                maxlength="64"
+                pattern="[a-z0-9][a-z0-9_.@\-]*"
+                aria-describedby="hint"
+            /></label>
+            <label
+              >Password<input
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="15"
+                maxlength="256"
+                aria-describedby="length"
+            /></label>
+            <label
+              >Confirm password<input
+                name="confirm"
+                type="password"
+                autocomplete="new-password"
+                required
+                maxlength="256"
+            /></label>
+          </div>
+          <p id="length">
+            Choose at least 15 characters. Save your sign-in details in your
+            password manager.
+          </p>
+        </section>
+        <p id="error" role="alert" tabindex="-1" hidden></p>
+        <button class="oq-button" type="submit">Create school</button>
+      </form>
+      <section id="ready" hidden>
+        <h2 tabindex="-1">Your school is ready</h2>
+        <p>
+          Choose staff sign-in. Enter school code <strong id="school"></strong>,
+          username <strong id="username"></strong> and your new password.
+        </p>
+        <a class="oq-button" href="/">Go to sign in</a>
+      </section>
+      <footer>Open Quiz™</footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+#!/usr/bin/env zsh
+# Operator tools for the TypeScript Compose installation only.
+emulate -LR zsh
+setopt ERR_EXIT NO_UNSET PIPE_FAIL
+umask 077
+base=${0:A:h}
+
+die() { print -u2 -r -- "$1"; exit 1; }
+school_compose() { docker compose -f "$base/compose.yaml" "$@"; }
+
+school_backup() {
+  local dir=${OQ_BACKUP_DIR:-"$HOME/.open-quiz/backups"}
+  mkdir -p "$dir"
+  local draft
+  draft=$(mktemp "$dir/openquiz-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXXXX")
+  if ! school_compose exec -T postgres pg_dump -U postgres -d openquiz \
+      --format=custom --no-privileges > "$draft" ||
+      ! school_compose exec -T postgres pg_restore --list < "$draft" > /dev/null; then
+    rm -f "$draft"
+    die "Backup failed. Check the database and free disk space."
+  fi
+  mv "$draft" "$draft.dump"
+  print -r -- "${draft:a}.dump"
+}
+
+school_restore() {
+  local archive=$1 project=$2 port=$3 volumes containers
+  [[ -s "$archive" ]] || die "Choose an existing backup."
+  [[ "$project" =~ '^[a-z][a-z0-9-]{1,48}$' ]] || die "Choose a new lowercase project name."
+  [[ "$port" == <1024-65535> ]] || die "Choose an unused local port from 1024 to 65535."
+  volumes=$(docker volume ls --format '{{.Name}}' --filter "name=^${project}_")
+  containers=$(docker ps -aq --filter "label=com.docker.compose.project=$project")
+  [[ -z "$volumes" && -z "$containers" ]] || die "That project already exists. Restore only into a new project."
+  export COMPOSE_PROJECT_NAME=$project OQ_PORT=$port OQ_PUBLIC_ORIGIN="http://127.0.0.1:$port"
+  # Never start the web server against a partial restore.
+  school_compose up -d --wait --wait-timeout 120 postgres
+  school_compose exec -T postgres psql -U postgres -d openquiz -v ON_ERROR_STOP=1 \
+    -c 'CREATE ROLE oq_owner NOLOGIN; GRANT CREATE, USAGE ON SCHEMA public TO oq_owner;'
+  school_compose exec -T postgres pg_restore -U postgres -d openquiz --role=oq_owner \
+    --no-owner --no-privileges --single-transaction --exit-on-error < "$archive"
+  school_compose exec -T postgres psql -U postgres -d openquiz -v ON_ERROR_STOP=1 \
+    -c 'UPDATE credential SET revoked_at=now() WHERE revoked_at IS NULL;'
+  school_compose up -d --build --wait --wait-timeout 180
+  print -r -- "Restored to $project on $OQ_PUBLIC_ORIGIN. Verify the school before reconnecting anyone."
+}
+
+case ${1:-} in
+  backup) school_backup ;;
+  restore)
+    (( $# == 4 )) || die "Usage: ./school restore ARCHIVE NEW-PROJECT PORT"
+    school_restore "$2" "$3" "$4" ;;
+  upgrade)
+    school_compose build --pull
+    school_compose stop web
+    print -u2 "Saving a backup before migrating. Keep this file for rollback."
+    school_backup
+    school_compose up -d --wait --wait-timeout 180 ;;
+  *) die "Usage: ./school backup | ./school restore ARCHIVE NEW-PROJECT PORT | ./school upgrade" ;;
+esac

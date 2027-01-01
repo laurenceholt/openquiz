@@ -6,7 +6,15 @@ import { connectorPath } from "./mcp.ts";
 import { handle } from "./server.ts";
 import { database } from "./core.ts";
 import type { Pool } from "pg";
-export function listen(pool: Pool, port = 8766, staticFiles = true) {
+export function listen(
+  pool: Pool,
+  port = 8766,
+  staticFiles = true,
+  firstRun?: (
+    request: http.IncomingMessage,
+    response: http.ServerResponse,
+  ) => Promise<boolean>,
+) {
   const server = http.createServer(async (request, response) => {
     const controller = new AbortController();
     response.once("close", () => controller.abort());
@@ -15,6 +23,7 @@ export function listen(pool: Pool, port = 8766, staticFiles = true) {
       if (value) headers.set(k, String(value));
     const withBody = !["GET", "HEAD"].includes(request.method!);
     try {
+      if (firstRun && (await firstRun(request, response))) return;
       // Loopback development may use an ephemeral port. Never trust an
       // arbitrary Host as the public origin for cookie-authenticated writes.
       const host =
