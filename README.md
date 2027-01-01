@@ -21,7 +21,11 @@ This walkthrough stores progress in your browser and includes the example answer
 
 ## Run a school
 
-The [TypeScript service](school-ts/README.md) runs on Node.js or Netlify with PostgreSQL. Schools can host it themselves and connect an [independent question bank](independent-bank/README.md). The [Python reference implementation](docs/operations.md) is also available. Review the [school readiness checklist](docs/operations.md#before-real-student-data) before using real student information.
+- **On your computer or a school server** · Run `docker compose up -d` from this repository to start Open Quiz and PostgreSQL. [Set up the first administrator](docs/self-hosting.md#start-on-one-computer).
+- **In your own cloud account** · Use the [same package on a VM with HTTPS](docs/self-hosting.md#serve-a-school-or-district), or run the [TypeScript service](school-ts/README.md) with your own PostgreSQL database or Netlify.
+- **Commercial hosting** · Coming soon. No provider is available yet.
+
+Your school controls its data and can connect an [independent question bank](independent-bank/README.md). Review the [school readiness checklist](docs/operations.md#before-real-student-data) before using real student information.
 
 - [Sign-in and rosters](docs/school.md) · [Agent access](docs/agents.md) · [Activity and privacy](docs/activity-and-privacy.md) · [LMS launch](docs/lti.md)
 - [Questions and quizzes](docs/authoring.md) · [Math tools](docs/math.md) · [Student player and teacher grid](docs/delivery.md) · [Optional Focus extension](guard/README.md)

@@ -2,6 +2,8 @@
 
 This is the TypeScript version of the full school API, student player and staff pages. The Node server and Netlify Function call the same request handler. The client uses ordinary HTML, CSS and JavaScript. The school needs PostgreSQL. The [independent question bank](../independent-bank/README.md) is optional.
 
+For a packaged installation, follow the [Docker Compose guide](../docs/self-hosting.md). It includes PostgreSQL, a first-run setup page and maintenance commands. The steps below are for a standalone Node installation.
+
 ## Run a fictional school locally
 
 Use Node 24, npm and a new PostgreSQL database. From the repository root, install the packages and build the browser assets.
